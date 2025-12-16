@@ -41,5 +41,11 @@ public class RideController {
         rideService.createRide(ride);
         return true;
     }
+    @GetMapping("/available")
+    public List<Ride> getAvailableRides(
+            @RequestParam(name = "source", required = true) String source
+    ) {
+        return rideService.getAvailableRidesBySource(source);
+    }
 
 }

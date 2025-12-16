@@ -9,15 +9,15 @@ import org.springframework.web.client.RestTemplate;
 public class BookingService {
 
     private final BookingRepository repository;
-    private final RestTemplate restTemplate = new RestTemplate();
+    private final RestTemplate restTemplate;
 
-    public BookingService(BookingRepository repository) {
+    public BookingService(BookingRepository repository, RestTemplate restTemplate) {
         this.repository = repository;
+        this.restTemplate = restTemplate;
     }
 
     public Booking bookRide(Long rideId, Long passengerId) {
 
-        // 1️⃣ Check passenger safety
         Boolean allowed = restTemplate.getForObject(
                 "http://localhost:6000/feedback-service/safety/check/" + passengerId,
                 Boolean.class
@@ -27,7 +27,6 @@ public class BookingService {
             throw new RuntimeException("Passenger is not allowed to book");
         }
 
-        // 2️⃣ Decrease available seats
         Boolean seatUpdated = restTemplate.postForObject(
                 "http://localhost:6000/ride-service/rides/" + rideId + "/decrease",
                 null,
@@ -38,7 +37,6 @@ public class BookingService {
             throw new RuntimeException("No seats available");
         }
 
-        // 3️⃣ Save booking
         Booking booking = new Booking();
         booking.setRideId(rideId);
         booking.setPassengerId(passengerId);

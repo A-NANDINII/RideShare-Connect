@@ -1,0 +1,36 @@
+ride creation:
+POST http://localhost:6000/ride-service/rides
+{
+  "source": "c",
+  "destination": "d",
+  "departureTime": "2025-12-20T07:30:00",
+  "availableSeats": 3
+}
+GET ALL
+http://localhost:6000/ride-service/rides
+
+GET ID:
+http://localhost:6000/ride-service/rides/1
+
+passenger creation:
+POST http://localhost:6000/passenger-service/passengers
+{
+  "name": "nnn",
+  "email": "an025@gmail.com",
+  "rating": 4.7,
+  "banned": false
+}
+
+safety check:
+POST http://localhost:6000/feedback-service/safety
+{
+  "passengerId": 2,
+  "allowed": true
+}
+
+
+booking:
+POST http://localhost:6000/booking-service/bookings?rideId=6&passengerId=7
+POST http://localhost:6000/booking-service/bookings?rideId=2&passengerId=5
+
+http://localhost:6000/booking-service/bookings?rideId=14&passengerId=16

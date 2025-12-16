@@ -26,4 +26,7 @@ public class RideService {
     public Ride getRideById(Long id) {
         return rideRepository.findById(id).orElse(null);
     }
+    public List<Ride> getAvailableRidesBySource(String source) {
+        return rideRepository.findBySourceIgnoreCaseAndAvailableSeatsGreaterThan(source, 0);
+    }
 }

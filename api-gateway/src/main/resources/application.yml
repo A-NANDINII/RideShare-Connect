@@ -12,6 +12,35 @@ spring:
           enabled: true
           lower-case-service-id: true
 
+      routes:
+        - id: ride-service
+          uri: lb://ride-service
+          predicates:
+            - Path=/ride-service/**
+          filters:
+            - StripPrefix=1
+
+        - id: passenger-service
+          uri: lb://passenger-service
+          predicates:
+            - Path=/passenger-service/**
+          filters:
+            - StripPrefix=1
+
+        - id: booking-service
+          uri: lb://booking-service
+          predicates:
+            - Path=/booking-service/**
+          filters:
+            - StripPrefix=1
+
+        - id: feedback-service
+          uri: lb://feedback-service
+          predicates:
+            - Path=/feedback-service/**
+          filters:
+            - StripPrefix=1
+
 eureka:
   client:
     service-url:
